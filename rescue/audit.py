@@ -10,7 +10,7 @@ import csv
 import hashlib
 import re
 import sys
-import urllib.request
+import subprocess
 from pathlib import Path
 
 import pymupdf
@@ -19,7 +19,7 @@ from .detect import check_pdf, pdf_verdict
 
 CACHE = Path("cache")
 RESULTS = Path("results")
-UA = "telugu-pdf-rescue/0.1 (accessibility research; github.com/ibeastmanish/telugu-pdf-rescue)"
+UA = "Mozilla/5.0 (compatible; telugu-pdf-rescue/0.1; accessibility research; +https://github.com/ibeastmanish/telugu-pdf-rescue)"
 
 
 def read_urls(path: str) -> list[str]:
@@ -32,13 +32,11 @@ def fetch(url: str) -> Path | None:
     dest = CACHE / (hashlib.sha1(url.encode()).hexdigest()[:12] + ".pdf")
     if dest.exists() and dest.stat().st_size > 0:
         return dest
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            data = r.read()
-    except Exception as e:  # network errors are recorded, not fatal
-        print(f"  fetch failed: {e}", file=sys.stderr)
+    r = subprocess.run(["curl", "-sL", "-m", "90", "-A", UA, url], capture_output=True)
+    if r.returncode != 0:  # network errors are recorded, not fatal
+        print(f"  fetch failed: curl exit {r.returncode}", file=sys.stderr)
         return None
+    data = r.stdout
     if not data.startswith(b"%PDF"):
         return None
     dest.write_bytes(data)
@@ -60,7 +58,7 @@ def fonts(path: Path) -> str:
     return ";".join(sorted(names))
 
 
-def audit(lists: list[str]) -> list[dict]:
+def audit(lists: list[str], pages: int = 1) -> list[dict]:
     rows = []
     for lst in lists:
         group = Path(lst).stem
@@ -70,8 +68,15 @@ def audit(lists: list[str]) -> list[dict]:
             if path is None:
                 rows.append({"group": group, "url": url, "uploaded": upload_month(url), "verdict": "download_failed"})
                 continue
-            reps = check_pdf(str(path), max_pages=1)
-            r = reps[0] if reps else None
+            try:
+                reps = check_pdf(str(path), max_pages=pages)
+            except Exception as e:  # damaged or encrypted files are recorded, not fatal
+                print(f"  check failed: {e}", file=sys.stderr)
+                rows.append({"group": group, "url": url, "uploaded": upload_month(url), "verdict": "unreadable"})
+                continue
+            # Report the first page that actually contains Telugu (covers are often images).
+            telugu_pages = [x for x in reps if x.verdict != "not_telugu"]
+            r = telugu_pages[0] if telugu_pages else (reps[0] if reps else None)
             rows.append(
                 {
                     "group": group,
@@ -89,10 +94,10 @@ def audit(lists: list[str]) -> list[dict]:
     return rows
 
 
-def write(rows: list[dict]) -> None:
+def write(rows: list[dict], name: str = "audit", pages: int = 1) -> None:
     RESULTS.mkdir(exist_ok=True)
     cols = ["group", "uploaded", "verdict", "kind", "suspicious", "agreement", "layer_telugu_chars", "ocr_telugu_chars", "fonts", "url"]
-    with open(RESULTS / "audit.csv", "w", newline="", encoding="utf-8") as f:
+    with open(RESULTS / f"{name}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
@@ -113,13 +118,20 @@ def write(rows: list[dict]) -> None:
         lines.append("")
     lines += [
         "Suspicious = share of Telugu characters in the text layer that are unassigned or archaic code points.",
-        "Agreement = Telugu bigram overlap between the text layer and Tesseract OCR of page 1 (1.0 = identical).",
-        "Only page 1 of each PDF is checked.",
+        "Agreement = Telugu bigram overlap between the text layer and Tesseract OCR of the same page (1.0 = identical).",
+        f"Up to {pages} page(s) of each PDF are checked; the row shows the first page that contains Telugu.",
+        "not_telugu = no Telugu found by OCR on the checked pages (English documents, image covers).",
     ]
-    (RESULTS / "audit.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (RESULTS / f"{name}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    rows = audit(sys.argv[1:] or ["data/urls.txt", "data/controls.txt"])
-    write(rows)
-    print((RESULTS / "audit.md").read_text(encoding="utf-8"))
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("lists", nargs="*", default=["data/urls.txt", "data/controls.txt"])
+    ap.add_argument("--pages", type=int, default=1)
+    ap.add_argument("--name", default="audit")
+    a = ap.parse_args()
+    write(audit(a.lists, a.pages), a.name, a.pages)
+    print((RESULTS / f"{a.name}.md").read_text(encoding="utf-8"))
