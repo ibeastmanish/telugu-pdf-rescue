@@ -37,6 +37,15 @@ The 18 broken files fail in three different ways:
 | Telugu mixed with junk | unnamed subset fonts F1 to F6 | `ఆĥాశĺాణ ľÁêదĸాబ` | 10 |
 | Old pre Unicode font | Priyaanka, Deepika | `Äø±X¯yêDÏ $»j·Tyê`, no Telugu at all | 1 |
 
+**Is it everywhere? State government sites ([state scorecard](results/state_audit.md)).** I crawled two state sites one level deep, removed duplicate files, and checked up to 3 pages of each PDF.
+
+| Source | Unique PDFs | Contain Telugu | Broken | OK |
+|---|---|---|---|---|
+| Telangana SCERT (scert.telangana.gov.in) | 18 | 1 | 0 | 1 |
+| AP Non Resident Telugu Society (apnrts.ap.gov.in, mostly its Telugu e-magazine) | 20 | 16 | 3 old pre Unicode font (Vivek), plus 1 scanned page with no text at all | 12 |
+
+So the picture is mixed. Newer AP magazine issues use Unicode Telugu fonts (Anek Telugu, Ramabhadra) and work. Older ones do not. Most Telangana SCERT PDFs we found were English. The worst case we found is AIR, where every bulletin we checked is broken. This also shows the detector does not simply flag everything: it passed 13 of the 17 state Telugu PDFs.
+
 **Repair quality (human spot check):** on one repaired bulletin, a native Telugu reader compared the first 10 lines (60 words) with the printed page and found **4 wrong words, about 93% correct**. In the original text layer, only 3 of the first 60 Telugu words were real words. See [results/human_check.md](results/human_check.md).
 
 ## How it works
@@ -74,7 +83,7 @@ I found nobody measuring or repairing this for Telugu government PDFs. I may hav
 
 ## Limits (honest)
 
-* Only page 1 of each PDF is audited. Only one publisher (AIR) is audited so far.
+* AIR: only page 1 of each PDF is audited. State sites: up to 3 pages, and only two sites, crawled one level deep. Many more publishers exist.
 * The accuracy number comes from one page and one reader. It is a spot check, not a benchmark.
 * OCR makes mistakes, especially with numbers and English words inside Telugu text (for example "13.10" became `1౨ఎ.10`).
 * The real fix is upstream: publishers should export PDFs with Unicode fonts (for example Noto Sans Telugu) and test with a screen reader. This tool is a stopgap and a way to measure the problem.

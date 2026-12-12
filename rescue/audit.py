@@ -60,6 +60,7 @@ def fonts(path: Path) -> str:
 
 def audit(lists: list[str], pages: int = 1) -> list[dict]:
     rows = []
+    seen: set[tuple[str, str]] = set()  # identical files linked under several URLs are checked once
     for lst in lists:
         group = Path(lst).stem
         for url in read_urls(lst):
@@ -68,6 +69,11 @@ def audit(lists: list[str], pages: int = 1) -> list[dict]:
             if path is None:
                 rows.append({"group": group, "url": url, "uploaded": upload_month(url), "verdict": "download_failed"})
                 continue
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            if (group, digest) in seen:
+                print("  duplicate of an earlier file, skipped", file=sys.stderr)
+                continue
+            seen.add((group, digest))
             try:
                 reps = check_pdf(str(path), max_pages=pages)
             except Exception as e:  # damaged or encrypted files are recorded, not fatal

@@ -1,0 +1,39 @@
+group,uploaded,verdict,kind,suspicious,agreement,layer_telugu_chars,ocr_telugu_chars,fonts,url
+tg_scert,,not_telugu,,0.0,0.0,0,0,"Caladea-Bold;Cambria;Cambria,Bold",https://scert.telangana.gov.in/Pdf/ATL-.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,13,Calibri;Calibri-Bold,https://scert.telangana.gov.in/pdf/publication/general/education%20commissions%20in%20india%20with%20focus%20areas%20%281%29%20%281%29.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,1,"Caladea-Bold;Calibri;Cambria,Bold",https://scert.telangana.gov.in/pdf/publication/general/prs-2026_%20%281%29%20%281%29%20%281%29%20%281%29.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,0,"Calibri;Cambria,Bold",https://scert.telangana.gov.in/pdf/publication/general/results%20of%20rimc%20entrance%20exam%20for%20the%20january%202027%20term%20%281%29%20%281%29.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,2,,https://scert.telangana.gov.in/pdf/publication/general/academic%20calendar%202026-27_%20%281%29.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,0,"Calibri;Segoe UI,Bold",https://scert.telangana.gov.in/pdf/publication/general/pre-primary.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,7,"Calibri;Cambria Math;Segoe UI,Bold;Times New Roman",https://scert.telangana.gov.in/pdf/publication/general/fln-alignment%20sheets-%20%281%29.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,0,"Helvetica-Bold;Segoe UI,Bold;Times New Roman,Bold",https://scert.telangana.gov.in/pdf/publication/general/shiksha%20copilot-%20%281%29.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,0,Amiri-Regular;Calibri;Mandali,https://scert.telangana.gov.in/pdf/publication/general/fln-lip-.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,0,"BookAntiqua;BookAntiqua,Bold;NafeesWebNaskh",https://scert.telangana.gov.in/Pdf/publication/SouthernIndiasciencefair2026-ExhibitsCompendium.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,5,"Amiri-Bold;Amiri-Regular;Cambria;Cambria,Bold;Helvetica",https://scert.telangana.gov.in/pdf/publication/general/fls-28%201%202026.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,0,Mandali,https://scert.telangana.gov.in/pdf/publication/bed/fln-lip-2025-26.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,18,,https://scert.telangana.gov.in/pdf/publication/academiccalendar/comprehensive%20compendium%20final.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,3,font000000002e9916d8,https://scert.telangana.gov.in/pdf/publication/academiccalendar/acadamic%20wall%20calender%202025-26.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,5,Caladea-Bold;Calibri;Calibri-Bold;TimesNewRomanPS-BoldMT;TimesNewRomanPSMT,https://scert.telangana.gov.in/pdf/publication/general/fln-workbook-2026-27-.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,5,Calibri;Calibri-Bold;TimesNewRomanPS-BoldMT,https://scert.telangana.gov.in/pdf/publication/general/fln%20teachers%20hand%20book-30062026.pdf
+tg_scert,,ok,,0.0,0.675,202,217,Mandali;NirmalaUI;TimesNewRomanPSMT,https://scert.telangana.gov.in/pdf/publication/moduls/Unnathi%20%281%29%20%281%29.pdf
+tg_scert,,not_telugu,,0.0,0.0,0,12,,https://scert.telangana.gov.in/pdf/publication/others/academic%20calendar%202025-26_.pdf
+ap_apnrts,,no_text_layer,,0.0,0.0,0,508,,https://apnrts.ap.gov.in/images/pbb_brocher.pdf
+ap_apnrts,,broken,legacy_8bit_font,0.0,0.0,0,29,Times-Bold;Times-Italic;Times-Roman;Vivek-Bold,https://apnrts.ap.gov.in/img/Citizenship%20Amebndment%20Act%20for%20OCIs.pdf
+ap_apnrts,,ok,,0.0017,0.9186,1153,1053,Arial-BoldMT;BodoniMT;BodoniMTBlack,https://apnrts.ap.gov.in/pdf/emagazine/d57aeb7b8e409d0ac0dd972f56afca55.pdf
+ap_apnrts,,ok,,0.0,0.9223,1061,964,Arial-BoldMT;BodoniMT;BodoniMTBlack,https://apnrts.ap.gov.in/pdf/emagazine/61f6acc0aa44046a07a01ed278e580fe.pdf
+ap_apnrts,,broken,legacy_8bit_font,0.0,0.0,0,31,Arial-BoldMT;BodoniMT;BodoniMTBlack,https://apnrts.ap.gov.in/pdf/emagazine/622aaa5c72b7c38a62a282f1f7dcf371.pdf
+ap_apnrts,,ok,,0.0,0.907,1049,958,Arial-BoldMT;BodoniMT;BodoniMTBlack,https://apnrts.ap.gov.in/pdf/emagazine/e88edf9bbfd18db718053628f85d56a1.pdf
+ap_apnrts,,ok,,0.0,0.9192,951,860,AnekTelugu-SemiBold;Arial-BoldMT;BodoniMT;BodoniMTBlack;Ramabhadra,https://apnrts.ap.gov.in/pdf/emagazine/adb0e3e3911134ad6698b6b391df32da.pdf
+ap_apnrts,,ok,,0.0,0.869,271,221,AnekTelugu-SemiBold;Arial-BoldMT;BodoniMT;BodoniMTBlack;Ramabhadra,https://apnrts.ap.gov.in/pdf/emagazine/1783495348_APNRT%20JUN%202026%20FINAL%2003.pdf
+ap_apnrts,,not_telugu,,0.0,0.0,0,0,,https://apnrts.ap.gov.in/icon/ICONPPT.pdf
+ap_apnrts,,not_telugu,,0.0,0.0,0,0,,https://apnrts.ap.gov.in/images/SBHS%20Tirupati.pdf
+ap_apnrts,,download_failed,,,,,,,https://apnrts.ap.gov.in/assets/images/EC%20Approval.pdf
+ap_apnrts,,download_failed,,,,,,,https://apnrts.ap.gov.in/assets/images/NRT%20CFE%20Order%20with%20signed.pdf
+ap_apnrts,,ok,,0.0,0.8774,1039,904,Arial-BoldMT;BodoniMT;BodoniMTBlack,https://apnrts.ap.gov.in/pdf/emagazine/1781090891_APNRT%20MAY%202026%20FINAL%2003.pdf
+ap_apnrts,,ok,,0.0,0.8688,753,680,Arial-BoldMT;BodoniMT;BodoniMTBlack,https://apnrts.ap.gov.in/pdf/emagazine/1780050027_APNRT%20APRIL%202026%20FINAL%2003.pdf
+ap_apnrts,,ok,,0.0,0.8423,382,316,Arial-BoldMT;BodoniMT;BodoniMTBlack,https://apnrts.ap.gov.in/pdf/emagazine/1775453766_APNRT%20MAR%202026.pdf
+ap_apnrts,,ok,,0.0,0.8123,594,528,Arial-BoldMT;BodoniMT;BodoniMTBlack,https://apnrts.ap.gov.in/pdf/emagazine/1773651107_APNRT%20FEB%202026%20Final%2005.pdf
+ap_apnrts,,ok,,0.0,0.8973,819,753,Arial-BoldMT;BodoniMT;BodoniMTBlack,https://apnrts.ap.gov.in/pdf/emagazine/1770877474_APNRT%20JAN%202026%20Final%2003.pdf
+ap_apnrts,,ok,,0.0,0.8818,644,567,Arial-BoldMT;BodoniMT;BodoniMTBlack,https://apnrts.ap.gov.in/pdf/emagazine/1768646689_APNRT%20DEC%202025%20Final%2003.pdf
+ap_apnrts,,ok,,0.0,0.8,483,463,Arial-BoldMT;BodoniMT;BodoniMTBlack,https://apnrts.ap.gov.in/pdf/emagazine/1766728810_APNRT%20NOV%202025%20FINAL%2006.pdf
+ap_apnrts,,broken,legacy_8bit_font,0.0,0.0,0,340,BodoniMT-Bold,https://apnrts.ap.gov.in/pdf/emagazine/1764827288_APNRT%20OCT%202025.pdf
