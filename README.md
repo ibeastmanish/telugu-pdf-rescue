@@ -42,7 +42,7 @@ The 18 broken files fail in three different ways:
 | Source | Unique PDFs | Contain Telugu | Broken | OK |
 |---|---|---|---|---|
 | Telangana SCERT (scert.telangana.gov.in) | 18 | 1 | 0 | 1 |
-| AP Non Resident Telugu Society (apnrts.ap.gov.in, mostly its Telugu e-magazine) | 20 | 16 | 3 old pre Unicode font (Vivek), plus 1 scanned page with no text at all | 12 |
+| AP Non Resident Telugu Society (apnrts.ap.gov.in, mostly its Telugu online magazine) | 20 | 16 | 3 old pre Unicode font (Vivek), plus 1 scanned page with no text at all | 12 |
 
 So the picture is mixed. Newer AP magazine issues use Unicode Telugu fonts (Anek Telugu, Ramabhadra) and work. Older ones do not. Most Telangana SCERT PDFs we found were English. The worst case we found is AIR, where every bulletin we checked is broken. This also shows the detector does not simply flag everything: it passed 13 of the 17 state Telugu PDFs.
 
