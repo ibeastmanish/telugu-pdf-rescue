@@ -38,6 +38,27 @@ def telugu_only(text: str) -> str:
     return "".join(ch for ch in text if is_telugu(ch))
 
 
+def latin_junk_ratio(text: str) -> float:
+    """Share of letters that are accented Latin (U+00C0 to U+024F) or symbols from
+    8 bit legacy font encodings. Real Telugu text has almost none."""
+    letters = [ch for ch in text if not ch.isspace() and not ch.isdigit()]
+    if not letters:
+        return 0.0
+    junk = sum(1 for ch in letters if 0x00A0 <= ord(ch) <= 0x024F or 0x0080 <= ord(ch) <= 0x009F)
+    return junk / len(letters)
+
+
+def failure_kind(layer: str) -> str:
+    """Describe how a broken text layer is broken."""
+    if len(layer.strip()) == 0:
+        return "no_text_layer"
+    if len(telugu_only(layer)) == 0:
+        return "legacy_8bit_font"
+    if latin_junk_ratio(layer) > 0.02:
+        return "telugu_mixed_with_junk"
+    return "wrong_telugu_letters"
+
+
 def suspicious_ratio(text: str) -> float:
     """Share of Telugu characters that are unassigned or archaic."""
     tel = telugu_only(text)
@@ -76,6 +97,7 @@ class PageReport:
     suspicious: float
     agreement: float
     verdict: str
+    kind: str = ""
 
 
 # Thresholds, chosen from the first samples and checked again in the audit.
@@ -94,7 +116,7 @@ def judge(layer: str, ocr: str | None) -> tuple[float, float, str]:
     agr = agreement(layer, ocr)
     if ocr_tel < 20:
         verdict = "not_telugu"
-    elif layer_tel == 0:
+    elif len(layer.strip()) == 0:
         verdict = "no_text_layer"
     elif agr < AGREEMENT_LIMIT or sus > SUSPICIOUS_LIMIT:
         verdict = "broken"
@@ -120,6 +142,7 @@ def check_pdf(path: str, max_pages: int | None = 2, use_ocr: bool = True) -> lis
                 suspicious=round(sus, 4),
                 agreement=round(agr, 4),
                 verdict=verdict,
+                kind=failure_kind(layer) if verdict == "broken" else "",
             )
         )
     return reports

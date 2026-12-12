@@ -1,0 +1,20 @@
+# All India Radio (newsonair.gov.in), Telugu regional news bulletins.
+# Lines from the Dec 12 morning check (before kickoff) and the 11 PM search (before build start).
+https://www.newsonair.gov.in/wp-content/uploads/2025/09/telugu-hyd-1810.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2024/02/Regional-Hyderabad-Telugu-1310-1320-2023104134526.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/05/TELUGU-13.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2026/03/telgu-1310-text.pdf
+https://newsonair.gov.in/wp-content/uploads/2026/07/TELUGU-1310.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/10/telug-1310.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/05/TELUGU-1810-4.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/06/TELUGU1810.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/06/REGIONAL-TELUGU-13.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/04/TELUGU-1.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/03/hyd-tex-1310.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/07/telugu-hyd-1310.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2024/04/Vijayawada.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/05/hyd-telugu-110.pdf
+https://newsonair.gov.in/wp-content/uploads/2025/07/tehyy.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/05/Telugu1810.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/06/hyd-telugu-110-1.pdf
+https://www.newsonair.gov.in/wp-content/uploads/2025/05/hyd-tel-1310-1.pdf

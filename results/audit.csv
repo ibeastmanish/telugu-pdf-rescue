@@ -1,0 +1,22 @@
+group,uploaded,verdict,kind,suspicious,agreement,layer_telugu_chars,ocr_telugu_chars,fonts,url
+urls,2025-09,broken,wrong_telugu_letters,0.0694,0.304,360,360,Calibri;Gautami,https://www.newsonair.gov.in/wp-content/uploads/2025/09/telugu-hyd-1810.pdf
+urls,2024-02,broken,wrong_telugu_letters,0.0972,0.4232,741,757,"Arial;Calibri;Gautami;Times New Roman,Bold",https://www.newsonair.gov.in/wp-content/uploads/2024/02/Regional-Hyderabad-Telugu-1310-1320-2023104134526.pdf
+urls,2025-05,broken,wrong_telugu_letters,0.085,0.3263,988,975,"Calibri;Calibri,Bold;Gautami;Gautami,Bold",https://www.newsonair.gov.in/wp-content/uploads/2025/05/TELUGU-13.pdf
+urls,2026-03,broken,telugu_mixed_with_junk,0.0,0.3109,413,772,F1;F2;F3,https://www.newsonair.gov.in/wp-content/uploads/2026/03/telgu-1310-text.pdf
+urls,2026-07,broken,wrong_telugu_letters,0.042,0.3695,928,953,"Calibri;Gautami;Gautami,Bold;Times New Roman",https://newsonair.gov.in/wp-content/uploads/2026/07/TELUGU-1310.pdf
+urls,2025-10,broken,wrong_telugu_letters,0.0662,0.4054,951,952,"Calibri;Calibri,Bold;Gautami;Gautami,Bold",https://www.newsonair.gov.in/wp-content/uploads/2025/10/telug-1310.pdf
+urls,2025-05,broken,telugu_mixed_with_junk,0.0,0.2773,321,751,F1;F2;F3;F4;F5;F6,https://www.newsonair.gov.in/wp-content/uploads/2025/05/TELUGU-1810-4.pdf
+urls,2025-06,broken,telugu_mixed_with_junk,0.0,0.3061,408,1035,F1;F2;F3;F4;F5;F6,https://www.newsonair.gov.in/wp-content/uploads/2025/06/TELUGU1810.pdf
+urls,2025-06,broken,telugu_mixed_with_junk,0.0,0.2686,202,491,F1;F2;F3;F4,https://www.newsonair.gov.in/wp-content/uploads/2025/06/REGIONAL-TELUGU-13.pdf
+urls,2025-04,broken,telugu_mixed_with_junk,0.0,0.2636,238,627,F1;F2;F3,https://www.newsonair.gov.in/wp-content/uploads/2025/04/TELUGU-1.pdf
+urls,2025-03,broken,telugu_mixed_with_junk,0.0,0.2279,255,654,F1;F2;F3;F4;F5,https://www.newsonair.gov.in/wp-content/uploads/2025/03/hyd-tex-1310.pdf
+urls,2025-07,broken,telugu_mixed_with_junk,0.0,0.298,367,868,F1;F2;F3;F4;F5;F6,https://www.newsonair.gov.in/wp-content/uploads/2025/07/telugu-hyd-1310.pdf
+urls,2024-04,broken,legacy_8bit_font,0.0,0.0,0,1663,Deepika;Priyaanka;PriyaankaBold;Sujatha;TimesNewRomanPSMT,https://www.newsonair.gov.in/wp-content/uploads/2024/04/Vijayawada.pdf
+urls,2025-05,broken,wrong_telugu_letters,0.0,0.2492,211,487,F1;F2;F3,https://www.newsonair.gov.in/wp-content/uploads/2025/05/hyd-telugu-110.pdf
+urls,2025-07,broken,telugu_mixed_with_junk,0.0,0.3041,250,574,F1;F2;F3,https://newsonair.gov.in/wp-content/uploads/2025/07/tehyy.pdf
+urls,2025-05,broken,wrong_telugu_letters,0.0664,0.4897,888,905,"Arial;Calibri;Calibri,Bold;Gautami",https://www.newsonair.gov.in/wp-content/uploads/2025/05/Telugu1810.pdf
+urls,2025-06,broken,telugu_mixed_with_junk,0.0,0.2738,345,858,F1;F2;F3;F4;F5;F6,https://www.newsonair.gov.in/wp-content/uploads/2025/06/hyd-telugu-110-1.pdf
+urls,2025-05,broken,telugu_mixed_with_junk,0.0,0.247,215,547,F1;F2;F3,https://www.newsonair.gov.in/wp-content/uploads/2025/05/hyd-tel-1310-1.pdf
+controls,,ok,,0.0,0.9683,1724,1724,;LiberationSans;LiberationSans-Bold;LiberationSerif;NotoSansTelugu-Regular,https://te.wikipedia.org/api/rest_v1/page/pdf/%E0%B0%A4%E0%B1%86%E0%B0%B2%E0%B0%82%E0%B0%97%E0%B0%BE%E0%B0%A3
+controls,,ok,,0.0,0.9333,1354,1377,;LiberationSans;LiberationSans-Bold;LiberationSerif;LiberationSerif-Italic;NotoSansTelugu-Regular,https://te.wikipedia.org/api/rest_v1/page/pdf/%E0%B0%B5%E0%B0%B0%E0%B0%82%E0%B0%97%E0%B0%B2%E0%B1%8D
+controls,,ok,,0.0,0.969,2337,2320,;LiberationSans;LiberationSerif;LiberationSerif-Bold;LiberationSerif-Italic;NotoSansTelugu-Regular,https://te.wikipedia.org/api/rest_v1/page/pdf/%E0%B0%97%E0%B0%A3%E0%B0%BF%E0%B0%A4%E0%B0%B6%E0%B0%BE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%8D%E0%B0%B0%E0%B0%82
