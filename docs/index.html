@@ -59,6 +59,24 @@ footer{padding:32px 0 44px;color:var(--mut);font-size:13.5px;text-align:center}
 .sr{position:absolute;left:-9999px}
 :focus-visible{outline:3px solid #e8a200;outline-offset:2px}
 @media(max-width:820px){.vs,.grid2,.grid3{grid-template-columns:1fr}.vs div+div{border-left:0;border-top:1px solid var(--line)}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}nav ul{display:none}}
+.hero{padding:60px 0 36px;text-align:left;color:#fff;background:radial-gradient(900px 500px at 90% -10%,#c2255c55 0,transparent 60%),radial-gradient(700px 400px at -10% 110%,#e8a20033 0,transparent 60%),linear-gradient(135deg,#1a0b1f 0%,#2b0f2a 50%,#14112b 100%)}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero .eyebrow{color:#ffb3c9}.hero h1{margin:14px 0 16px;max-width:none;color:#fff}.hero h1 span{color:#ff6b9a}
+.hero .lead{color:#d9d2e3;margin:0 0 26px;max-width:none}.hero .cta{justify-content:flex-start}
+.hero .btn.s{background:transparent;color:#fff;border:1px solid #ffffff40}.hero .btn.p{background:#ff3d7f}
+.doc{background:#fff;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;transform:rotate(1.2deg)}
+.docimg{position:relative;max-height:260px;overflow:hidden;border-bottom:1px solid #eee}.docimg img{width:100%;display:block}
+.scan{position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(180deg,transparent,#ff3d7f40 70%,#ff3d7f);animation:scan 2.8s ease-in-out infinite}
+@keyframes scan{0%{top:-60px}100%{top:100%}}
+.hear{padding:16px 20px 18px;color:var(--ink)}
+.hl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.25}}
+#htxt{font-size:26px;font-weight:700;margin:6px 0 12px;color:var(--bad);transition:color .3s}
+.tog{display:inline-flex;background:#f3f0f6;border-radius:99px;padding:4px}.tog button{border:0;background:transparent;padding:7px 14px;border-radius:99px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--mut)}.tog button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.hero .stats{margin-top:48px;border-color:#ffffff22}.hero .stat+.stat{border-color:#ffffff22}.hero .stat span{color:#c9c0d6}.hero .stat b{color:#fff}.hero .stat b.r{color:#ff6b6b}.hero .stat b.g{color:#5fe0a0}
+.hero .foot{text-align:center;font-size:13px;color:#a99fb8;margin:12px 0 0}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.doc{transform:none}}
+@media(prefers-reduced-motion:reduce){.scan,.dot{animation:none}}
 </style></head><body>
 <div class="stripe"></div>
 <nav><div class="wrap">
@@ -66,23 +84,26 @@ footer{padding:32px 0 44px;color:var(--mut);font-size:13.5px;text-align:center}
 <ul><li><a href="#judges">For judges</a></li><li><a href="#how">How it works</a></li><li><a href="#try">Try it</a></li><li><a href="#evidence">Evidence</a></li></ul>
 </div></nav>
 
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="wrap hgrid">
+<div>
 <div class="eyebrow">Blindspot Hackathon 2026 · After the headlines</div>
 <h1>Telugu government PDFs look right. <span>Screen readers hear the wrong words.</span></h1>
 <p class="lead">In April 2025 India's Supreme Court ruled that digital access is part of the right to life. After the headlines, All India Radio still publishes Telugu news PDFs with broken hidden text. This tool finds them, fixes them, and measures the problem.</p>
 <div class="cta"><a class="btn p" href="#try">Try the demo</a><a class="btn s" href="#video">Watch video</a><a class="btn s" href="https://github.com/ibeastmanish/telugu-pdf-rescue">GitHub</a></div>
-<div class="vs" lang="te">
-<div class="g"><small lang="en">What the page shows</small><span class="te">ఆకాశవాణి హైదరాబాద్ కేంద్రం</span></div>
-<div class="b"><small lang="en">What a screen reader gets</small><span class="te">ఆకహవరహణి ఴైదమహఫాద్ కేందరేం</span></div>
 </div>
-</div></div>
-
+<div class="doc">
+<div class="docimg"><img src="bulletin.png" alt="Top of a real All India Radio Hyderabad Telugu news bulletin PDF, 6 July 2026"><div class="scan"></div></div>
+<div class="hear"><div class="hl"><span class="dot"></span><span id="hlab">A screen reader hears</span></div><div id="htxt" lang="te" class="te">ఆకహవరహణి ఴైదమహఫాద్ కేందరేం</div>
+<div class="tog"><button id="tb" onclick="flip(1)" class="on">Before</button><button id="ta" onclick="flip(0)">After repair</button></div></div>
+</div>
+</div>
 <div class="wrap"><div class="stats">
-<div class="stat"><b style="color:var(--bad)">18 / 18</b><span>AIR bulletins broken</span></div>
+<div class="stat"><b class="r">18 / 18</b><span>AIR bulletins broken</span></div>
 <div class="stat"><b>14</b><span>uploaded after the ruling</span></div>
-<div class="stat"><b style="color:var(--ok)">0 / 3</b><span>healthy files wrongly flagged</span></div>
-<div class="stat"><b style="color:var(--ok)">~93%</b><span>words correct after repair*</span></div>
-</div><p class="note" style="text-align:center">* one page, 60 words, checked by a native Telugu reader</p></div>
+<div class="stat"><b class="g">0 / 3</b><span>healthy files wrongly flagged</span></div>
+<div class="stat"><b class="g">~93%</b><span>words correct after repair*</span></div>
+</div><p class="foot">* one page, 60 words, checked by a native Telugu reader</p></div>
+</div>
 
 <section id="judges"><div class="wrap">
 <h2>For judges</h2><p class="sub">Each judging question, answered in one line.</p>
@@ -140,4 +161,10 @@ function find(){const q=document.getElementById('q').value.trim();let out=[];for
 document.getElementById(k).innerHTML=q?esc(T[k]).split(esc(q)).join('<span class=hit>'+esc(q)+'</span>'):esc(T[k]);out.push((k=='o'?'Before: ':'After: ')+n+' found')}
 document.getElementById('res').textContent=out.join('  ·  ')}
 function speak(k){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(T[k]);u.lang='te-IN';const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('te'));if(v)u.voice=v;else document.getElementById('res').textContent='No Telugu voice in this browser; try Chrome on Android or Windows.';speechSynthesis.speak(u)}
+function flip(b){const t=document.getElementById('htxt'),l=document.getElementById('hlab'),h=document.querySelector('.hl');
+document.getElementById('tb').classList.toggle('on',!!b);document.getElementById('ta').classList.toggle('on',!b);
+t.textContent=b?'ఆకహవరహణి ఴైదమహఫాద్ కేందరేం':'ఆకాశవాణి హైదరాబాద్ కేంద్రం';l.textContent=b?'A screen reader hears':'After repair it hears';
+t.style.color=h.style.color=b?'var(--bad)':'var(--ok)'}
+let auto=setInterval(()=>{flip(document.getElementById('ta').classList.contains('on')?1:0)},2800);
+document.querySelector('.tog').addEventListener('click',()=>clearInterval(auto));
 find();</script></body></html>
