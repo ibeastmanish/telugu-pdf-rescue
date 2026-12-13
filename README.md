@@ -6,6 +6,15 @@
 
 Built solo for the Blindspot Hackathon, Dec 12 to 13, 2026. Key phrase: **After the headlines.**
 
+## Why this matters
+
+* **About 8 crore people speak Telugu** (Census 2011). Government news and notices reach many of them as PDFs.
+* **Blind and low vision readers** depend on the text layer. When it is wrong, the screen reader speaks nonsense while the page looks perfect, so nobody sighted notices.
+* **It is a rights issue, not a nicety.** The Supreme Court held in 2025 that digital access is part of the right to life. Broken text layers quietly defeat that ruling for Telugu readers.
+* **Search and AI break too.** Nobody can find a bulletin by searching for its words, and AI models scraped from these files learn broken Telugu.
+* **Existing tools miss it.** Accessibility checkers look for a *missing* Unicode map. Here the map exists and is wrong, so these files pass.
+* **A widely used version** of this tool would let publishers check a file before upload, let readers fix one they already have, and let auditors measure a whole site in minutes.
+
 ## The headline
 
 On 30 April 2025 the Supreme Court of India ruled in *Amar Jain v. Union of India* that digital access is part of the right to life under Article 21. The petitioner, a visually impaired lawyer, pointed out that most government websites and digital services are inaccessible to blind people. It was national news.
@@ -71,6 +80,10 @@ python -m rescue check --fast some.pdf     # character check only, no OCR
 python -m rescue fix some.pdf --out fixed  # writes fixed/some.fixed.pdf, .txt, .html
 python -m rescue audit data/urls.txt data/controls.txt
 ```
+
+## Experimental: glyph map (no OCR)
+
+`python -m rescue.glyphmap TRAIN_LAYER TRAIN_OCR TEST_LAYER TEST_OCR` learns which broken letter sequences line up with which correct ones in one Gautami bulletin, then applies that table to a **different** bulletin. Result on one held out AIR file (Oct 2025): Telugu letter pair agreement with OCR went from **0.496 to 0.530**, with 15 learned rules (for example `ఱహ` to `శా`, `బ` to `మ`). That is a small gain, so OCR repair stays the main method. The mapping is not a simple one to one swap (vowel signs are reordered too), which is why a table alone is not enough.
 
 ## Who else is working on this?
 

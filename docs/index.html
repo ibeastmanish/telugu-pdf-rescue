@@ -1,21 +1,84 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Telugu PDF Rescue: live demo</title>
-<style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:24px;background:#0f1115;color:#eee;line-height:1.5}
-h1{margin:0}a{color:#ffcc4d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-.box{background:#181b22;border-radius:10px;padding:16px}.bad h2{color:#ff6b6b}.good h2{color:#5cdb7a}
-pre{white-space:pre-wrap;font-size:18px;font-family:inherit}button{font-size:16px;padding:8px 14px;border-radius:8px;border:0;cursor:pointer;margin:4px 4px 4px 0}
-input{font-size:18px;padding:8px;border-radius:8px;border:0;width:260px}.hit{background:#5cdb7a;color:#000}.s{color:#9aa0aa;font-size:14px}</style></head><body>
-<h1>Telugu PDF Rescue: try it</h1>
-<p>Real All India Radio Hyderabad Telugu bulletin, 06.07.2026, page 1 (<a href="https://newsonair.gov.in/wp-content/uploads/2026/07/TELUGU-1310.pdf">original PDF</a>). Left: the hidden text a screen reader or search engine gets from the original file. Right: the text after <code>rescue fix</code>. Nothing here is edited by hand; known OCR errors are left in.</p>
-<p><b>Search test.</b> Type a Telugu word you can see in the printed bulletin: <input id=q value="ప్రాంతీయ"> <button onclick="find()">Search both</button> <span id=res></span></p>
-<p><b>Listen test.</b> Uses your browser's Telugu voice if it has one (Chrome on Android or Windows usually does).</p>
-<div class=grid><div class="box bad"><h2>Original text layer (broken)</h2><button onclick="speak('o')">Read aloud</button><pre id=o></pre></div>
-<div class="box good"><h2>After repair</h2><button onclick="speak('f')">Read aloud</button> <a href="sample.fixed.pdf">Download repaired PDF</a><pre id=f></pre></div></div>
-<p class=s>Human spot check of this page: 60 words, 4 wrong (about 93 percent). One page, one reader: a spot check, not a benchmark. Code and full audit: <a href="https://github.com/ibeastmanish/telugu-pdf-rescue">github.com/ibeastmanish/telugu-pdf-rescue</a></p>
+<title>Telugu PDF Rescue</title>
+<meta name="description" content="Government Telugu PDFs look right but screen readers read the wrong words. Detect, repair and audit them.">
+<style>
+:root{--bg:#0d0f14;--card:#161a22;--line:#262b36;--txt:#e9ecf1;--mut:#98a0ad;--red:#ff6b6b;--grn:#4fd17a;--acc:#ffc94d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}a{color:var(--acc)}
+header{padding:64px 0 36px;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid var(--line);padding:4px 10px;border-radius:99px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.1;margin:16px 0 12px}h2{font-size:26px;margin:0 0 14px}
+.lead{font-size:20px;color:var(--mut);max-width:780px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0 8px}
+.compare div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.compare small{color:var(--mut);display:block;margin-bottom:6px}.big-te{font-size:26px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}.stat b{font-size:34px;display:block}.stat span{color:var(--mut);font-size:14px}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.step b{color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.bad h3{color:var(--red);margin:0 0 8px}.good h3{color:var(--grn);margin:0 0 8px}
+pre{white-space:pre-wrap;font-size:17px;font-family:inherit;margin:10px 0 0}
+button,.btn{font:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#222837;color:var(--txt);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input{font:inherit;font-size:18px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b0d11;color:var(--txt);width:240px}
+.hit{background:var(--grn);color:#000;border-radius:3px}#res{color:var(--acc);font-weight:600}
+.s{color:var(--mut);font-size:14px}footer{padding:30px 0 60px;color:var(--mut);font-size:14px}
+@media(max-width:820px){.compare,.grid,.steps{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div class="wrap">
+<span class="tag">Blindspot Hackathon 2026 · After the headlines</span>
+<h1>Telugu government PDFs look right.<br>Screen readers hear the wrong words.</h1>
+<p class="lead">In April 2025 India's Supreme Court ruled that digital access is part of the right to life (<i>Amar Jain v. Union of India</i>). After the headlines, All India Radio still publishes Telugu news PDFs whose hidden text is broken. This tool finds them, fixes them and measures how widespread the problem is.</p>
+<div class="compare" lang="te">
+<div><small lang="en">What the page shows</small><span class="big-te" style="color:var(--grn)">ఆకాశవాణి హైదరాబాద్ కేంద్రం</span></div>
+<div><small lang="en">What a screen reader, search engine or copy gets</small><span class="big-te" style="color:var(--red)">ఆకహవరహణి ఴైదమహఫాద్ కేందరేం</span></div>
+</div>
+<div class="stats">
+<div class="stat"><b style="color:var(--red)">18 / 18</b><span>AIR Telugu bulletins checked had a broken text layer</span></div>
+<div class="stat"><b>14</b><span>of them uploaded after the Supreme Court ruling</span></div>
+<div class="stat"><b style="color:var(--grn)">0 / 3</b><span>healthy control PDFs wrongly flagged</span></div>
+<div class="stat"><b style="color:var(--grn)">~93%</b><span>words correct after repair (human spot check, 60 words)</span></div>
+</div>
+<a class="btn" href="#try">Try it below</a> <a class="btn" href="https://github.com/ibeastmanish/telugu-pdf-rescue">Code on GitHub</a> <a class="btn" href="https://github.com/ibeastmanish/telugu-pdf-rescue/blob/main/results/audit.md">Full audit</a>
+</div></header>
+
+<section><div class="wrap"><h2>Why it matters</h2>
+<p>About 8 crore people speak Telugu. Government news and notices reach many of them as PDFs. When the text layer is wrong:</p>
+<ul><li><b>Blind and low vision readers</b> hear nonsense from their screen reader, even though the page looks perfect.</li>
+<li><b>Search fails.</b> Nobody can find a bulletin by searching for the words printed in it.</li>
+<li><b>AI learns broken Telugu</b> from text scraped out of these files.</li>
+<li><b>Nobody notices.</b> Generic accessibility checkers look for a <i>missing</i> Unicode map. Here the map exists and is wrong, so the files slip through.</li></ul>
+</div></section>
+
+<section><div class="wrap"><h2>How it works</h2><div class="steps">
+<div class="step"><b>1. Detect</b><p>Flags odd Telugu code points, then compares the text layer with Tesseract OCR. Healthy PDFs agree 0.93 to 0.97; broken ones 0.23 to 0.49.</p></div>
+<div class="step"><b>2. Repair</b><p>OCRs each page and writes a new PDF with a correct, invisible Unicode text layer, plus plain text and accessible HTML.</p></div>
+<div class="step"><b>3. Audit</b><p>Crawls a government site, checks every PDF and publishes a scorecard of what is broken.</p></div>
+</div></div></section>
+
+<section id="try"><div class="wrap"><h2>Try it yourself</h2>
+<p>A real AIR Hyderabad Telugu bulletin, 06.07.2026, page 1 (<a href="https://newsonair.gov.in/wp-content/uploads/2026/07/TELUGU-1310.pdf">original PDF</a>). Nothing is edited by hand; known OCR errors are left in.</p>
+<p><label for="q"><b>Search test:</b> type a Telugu word printed in the bulletin</label><br><input id="q" value="ప్రాంతీయ"> <button onclick="find()">Search both</button> <span id="res" aria-live="polite"></span></p>
+<p class="s">Read aloud uses your browser's Telugu voice if it has one (Chrome on Android or Windows usually does).</p>
+<div class="grid">
+<div class="box bad"><h3>Original text layer (broken)</h3><button onclick="speak('o')">Read aloud</button><pre id="o" lang="te"></pre></div>
+<div class="box good"><h3>After repair</h3><button onclick="speak('f')">Read aloud</button> <a class="btn" href="sample.fixed.pdf">Download repaired PDF</a><pre id="f" lang="te"></pre></div>
+</div></div></section>
+
+<section><div class="wrap"><h2>Honest limits</h2>
+<ul><li>The repair quality number comes from one page, one reader, 60 words. It is a spot check, not a benchmark.</li>
+<li>OCR still makes mistakes (for example a time read as 1౨ఎ.10).</li>
+<li>An experimental glyph map (learns broken to correct letter swaps from one file) raised OCR agreement on a different file only from 0.496 to 0.530. OCR repair remains the main method.</li>
+<li>State government sites are mixed: newer AP magazine issues use Unicode fonts and work.</li></ul>
+</div></section>
+
+<footer><div class="wrap">Built solo by Manish Tula for the Blindspot Hackathon, Dec 12 to 13 2026, with Claude Code (AI) as a coding assistant, declared in the README. <a href="https://github.com/ibeastmanish/telugu-pdf-rescue">github.com/ibeastmanish/telugu-pdf-rescue</a></div></footer>
 <script>const T={o:"ఆకహవరహణి ఴైదమహఫాద్ కేందరేం\nనుహరేంతీమ రహమహా విఫాగేం\nనుహరేంతీమ రహయా లు\nతేది: 06.07.2026\nషభమేం:13.10 గేంటలు\nభుఖ్యేంఱహలు\n1.\nమహశ్ రేంలో జయుగుతేను ఒటయల జానృతా ఩రతేయక షభగర షఴయణ ఩రకూరమ లో అయహత\nకలిగిన ఴయకుాలు ఒటు సకుు కోలోూకుేండా నౄఎల్ఏలు\n, నౄఎల్ఒలతో షభనవమేం\nచేష఼కోరహలని కహేంగరస్ నుహమట్ ఱరరణులకు భేంత్రర నుొ నుేం ఩రఫాకర్ షఽచేంచాయు.\n2. ఩రధానభేంత్రర నమేందరమోదీ నామకతవేంలోని కేందర ఩రబుతవేం డాక్ర్ ఱహయభ్ ఩రసహద్\nభుఖమటీ ఆవమ్లన఼ , ఆకహేంక్షలన఼ అభలు చేసా ్ ేందని కేందర భేంత్రర ఫేండు షేంజయ్\n఩ేమకునాుయు.",f:"ఆకాశవాణి హైదరాబాద్‌ కేంద్రం\nప్రాంతీయ వార్తా విభాగం\nప్రాంతీయ వార్తలు\nతేది: 06.07.2026\nసమయం:1౨ఎ.10 గంటలు\nముఖ్యాంశాలు\n1.\nరాష్ట్రంలో జరుగుతున్న ఓటర్ల జాబితా ప్రత్యేక సమగ్ర సవరణ ప్రక్రియ లో అర్హత\nకలిగిన వ్యక్తులు ఓటు హక్కు కోల్పోకుండా DIMIew\n, బీఎల్‌ఓలతో సమన్వయం\nచేసుకోవాలని కాంగ్రెస్‌ పార్టీ శ్రేణులకు మంత్రి పొన్నం ప్రభాకర్‌ సూచించారు.\n2. ప్రధానమంత్రి నరేంద్రమోదీ నాయకత్వంలోని కేంద్ర ప్రభుత్వం డాక్టర్‌ శ్యామా ప్రసాద్‌\nముఖర్జీ ఆశయాలను , ఆకాంక్షలను అమలు చేస్తోందని కేంద్ర మంత్రి బండి సంజయ్‌\nFoleyhw) ©."};
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function find(){const q=document.getElementById('q').value.trim();let out=[];for(const k in T){const n=q?T[k].split(q).length-1:0;
-document.getElementById(k).innerHTML=q?esc(T[k]).split(esc(q)).join('<span class=hit>'+esc(q)+'</span>'):esc(T[k]);out.push((k=='o'?'original: ':'repaired: ')+n+' found')}
-document.getElementById('res').textContent=out.join(' · ')}
+document.getElementById(k).innerHTML=q?esc(T[k]).split(esc(q)).join('<span class=hit>'+esc(q)+'</span>'):esc(T[k]);out.push((k=='o'?'Original: ':'Repaired: ')+n+' found')}
+document.getElementById('res').textContent=out.join('  ·  ')}
 function speak(k){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(T[k]);u.lang='te-IN';const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('te'));if(v)u.voice=v;else document.getElementById('res').textContent='No Telugu voice in this browser; try Chrome on Android or Windows.';speechSynthesis.speak(u)}
 find();</script></body></html>
