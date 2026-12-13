@@ -81,6 +81,10 @@ python -m rescue fix some.pdf --out fixed  # writes fixed/some.fixed.pdf, .txt, 
 python -m rescue audit data/urls.txt data/controls.txt
 ```
 
+## New lead: not only Telugu
+
+`python -m rescue.multiscript LANG URL...` runs the same agreement test for Kannada, Tamil and Malayalam. A first check of 18 AIR bulletins in those languages (links from one web search, page 1 only): **14 clearly broken, 3 borderline, 1 OK** ([results/other_languages.md](results/other_languages.md)). There are no controls for these scripts yet and no native reader has checked them, so this is a lead, not a result.
+
 ## Experimental: glyph map (no OCR)
 
 `python -m rescue.glyphmap TRAIN_LAYER TRAIN_OCR TEST_LAYER TEST_OCR` learns which broken letter sequences line up with which correct ones in one Gautami bulletin, then applies that table to a **different** bulletin. Result on one held out AIR file (Oct 2025): Telugu letter pair agreement with OCR went from **0.496 to 0.530**, with 15 learned rules (for example `ఱహ` to `శా`, `బ` to `మ`). That is a small gain, so OCR repair stays the main method. The mapping is not a simple one to one swap (vowel signs are reordered too), which is why a table alone is not enough.
