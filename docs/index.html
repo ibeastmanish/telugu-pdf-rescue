@@ -88,6 +88,41 @@ section{position:relative}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+
+/* ===== Notebook redesign ===== */
+:root{--ink:#22304a;--mut:#4d5870;--line:#22304a;--soft:transparent;--brand:#d6336c}
+body{background:#fffaf0 repeating-linear-gradient(transparent 0 31px,#d6e4f5 31px 32px);font-family:'Noteworthy','Chalkboard SE','Comic Sans MS',cursive;color:var(--ink)}
+body:before{content:"";position:fixed;top:0;bottom:0;left:56px;width:2px;background:#f4a6a6;z-index:0}
+nav{background:#fffaf0ee;border-bottom:2px dashed var(--ink)}
+.logo{font-family:inherit;font-size:20px}
+nav ul a{font-family:inherit;color:var(--ink);font-size:16px}
+.hero{background:transparent;border-bottom:0}
+h1,h2,h3{font-family:'Chalkboard SE','Noteworthy','Marker Felt',cursive;letter-spacing:0}
+h1{font-size:clamp(34px,4.4vw,54px)}
+h1 span{background:linear-gradient(transparent 58%,#ffd8e4 58% 92%,transparent 92%);color:var(--ink)}
+h2{display:inline-block;font-size:34px;background:linear-gradient(transparent 60%,#fff3bf 60% 92%,transparent 92%);padding:0 6px}
+section.alt,section{background:transparent}
+.card,.pane,details,.doc,.hero .stats,.tbl,.video,.vs,input,.btn.s,.mini,.tabs{border:2.5px solid var(--ink)!important;border-radius:255px 15px 225px 15px/15px 225px 15px 255px!important;box-shadow:4px 5px 0 rgba(34,48,74,.18)}
+.card{background:#fff}
+.grid2 .card:nth-child(1){background:#fff0f6}.grid2 .card:nth-child(2){background:#fff9db}.grid2 .card:nth-child(3){background:#ebfbee}.grid2 .card:nth-child(4){background:#f3f0ff}
+.grid3 .card:nth-child(1){transform:rotate(-1deg)}.grid3 .card:nth-child(2){transform:rotate(.8deg)}.grid3 .card:nth-child(3){transform:rotate(-.6deg)}
+.js .rv.in.card{transform:none}
+.label{font-family:inherit;color:var(--brand);font-size:13px}
+.btn{font-family:inherit;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+.btn.p{background:var(--brand);border:2.5px solid var(--ink);box-shadow:3px 4px 0 var(--ink)}
+.btn:hover{transform:translate(-1px,-2px) rotate(-1deg)}
+.stat b{font-family:'Chalkboard SE','Marker Felt',cursive}
+.stat+.stat{border-left:2px dashed var(--ink)}
+.num{border-radius:50%;background:#fff3bf;border:2px solid var(--ink);color:var(--ink)}
+.sticky{font-size:17px;transform:rotate(-2deg)}
+.note,.sub,.lead,.card p,ul.clean{color:var(--mut)}
+.lead,.sub,.card p,ul.clean,p{font-family:'Noteworthy','Chalkboard SE',cursive}
+table,pre,#q,.te,.hear,[lang="te"]{font-family:system-ui,sans-serif}
+.pane header{border-bottom:2px dashed var(--ink)}
+summary{font-family:'Chalkboard SE',cursive}
+.dood{opacity:.9;width:90px;height:70px}
+footer{font-family:inherit}
+.stripe{height:8px}
 </style></head><body>
 <div class="stripe"></div>
 <nav><div class="wrap">
