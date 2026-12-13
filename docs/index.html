@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telugu PDF Rescue: live demo</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:24px;background:#0f1115;color:#eee;line-height:1.5}
+h1{margin:0}a{color:#ffcc4d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.box{background:#181b22;border-radius:10px;padding:16px}.bad h2{color:#ff6b6b}.good h2{color:#5cdb7a}
+pre{white-space:pre-wrap;font-size:18px;font-family:inherit}button{font-size:16px;padding:8px 14px;border-radius:8px;border:0;cursor:pointer;margin:4px 4px 4px 0}
+input{font-size:18px;padding:8px;border-radius:8px;border:0;width:260px}.hit{background:#5cdb7a;color:#000}.s{color:#9aa0aa;font-size:14px}</style></head><body>
+<h1>Telugu PDF Rescue: try it</h1>
+<p>Real All India Radio Hyderabad Telugu bulletin, 06.07.2026, page 1 (<a href="https://newsonair.gov.in/wp-content/uploads/2026/07/TELUGU-1310.pdf">original PDF</a>). Left: the hidden text a screen reader or search engine gets from the original file. Right: the text after <code>rescue fix</code>. Nothing here is edited by hand; known OCR errors are left in.</p>
+<p><b>Search test.</b> Type a Telugu word you can see in the printed bulletin: <input id=q value="ప్రాంతీయ"> <button onclick="find()">Search both</button> <span id=res></span></p>
+<p><b>Listen test.</b> Uses your browser's Telugu voice if it has one (Chrome on Android or Windows usually does).</p>
+<div class=grid><div class="box bad"><h2>Original text layer (broken)</h2><button onclick="speak('o')">Read aloud</button><pre id=o></pre></div>
+<div class="box good"><h2>After repair</h2><button onclick="speak('f')">Read aloud</button> <a href="sample.fixed.pdf">Download repaired PDF</a><pre id=f></pre></div></div>
+<p class=s>Human spot check of this page: 60 words, 4 wrong (about 93 percent). One page, one reader: a spot check, not a benchmark. Code and full audit: <a href="https://github.com/ibeastmanish/telugu-pdf-rescue">github.com/ibeastmanish/telugu-pdf-rescue</a></p>
+<script>const T={o:"ఆకహవరహణి ఴైదమహఫాద్ కేందరేం\nనుహరేంతీమ రహమహా విఫాగేం\nనుహరేంతీమ రహయా లు\nతేది: 06.07.2026\nషభమేం:13.10 గేంటలు\nభుఖ్యేంఱహలు\n1.\nమహశ్ రేంలో జయుగుతేను ఒటయల జానృతా ఩రతేయక షభగర షఴయణ ఩రకూరమ లో అయహత\nకలిగిన ఴయకుాలు ఒటు సకుు కోలోూకుేండా నౄఎల్ఏలు\n, నౄఎల్ఒలతో షభనవమేం\nచేష఼కోరహలని కహేంగరస్ నుహమట్ ఱరరణులకు భేంత్రర నుొ నుేం ఩రఫాకర్ షఽచేంచాయు.\n2. ఩రధానభేంత్రర నమేందరమోదీ నామకతవేంలోని కేందర ఩రబుతవేం డాక్ర్ ఱహయభ్ ఩రసహద్\nభుఖమటీ ఆవమ్లన఼ , ఆకహేంక్షలన఼ అభలు చేసా ్ ేందని కేందర భేంత్రర ఫేండు షేంజయ్\n఩ేమకునాుయు.",f:"ఆకాశవాణి హైదరాబాద్‌ కేంద్రం\nప్రాంతీయ వార్తా విభాగం\nప్రాంతీయ వార్తలు\nతేది: 06.07.2026\nసమయం:1౨ఎ.10 గంటలు\nముఖ్యాంశాలు\n1.\nరాష్ట్రంలో జరుగుతున్న ఓటర్ల జాబితా ప్రత్యేక సమగ్ర సవరణ ప్రక్రియ లో అర్హత\nకలిగిన వ్యక్తులు ఓటు హక్కు కోల్పోకుండా DIMIew\n, బీఎల్‌ఓలతో సమన్వయం\nచేసుకోవాలని కాంగ్రెస్‌ పార్టీ శ్రేణులకు మంత్రి పొన్నం ప్రభాకర్‌ సూచించారు.\n2. ప్రధానమంత్రి నరేంద్రమోదీ నాయకత్వంలోని కేంద్ర ప్రభుత్వం డాక్టర్‌ శ్యామా ప్రసాద్‌\nముఖర్జీ ఆశయాలను , ఆకాంక్షలను అమలు చేస్తోందని కేంద్ర మంత్రి బండి సంజయ్‌\nFoleyhw) ©."};
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function find(){const q=document.getElementById('q').value.trim();let out=[];for(const k in T){const n=q?T[k].split(q).length-1:0;
+document.getElementById(k).innerHTML=q?esc(T[k]).split(esc(q)).join('<span class=hit>'+esc(q)+'</span>'):esc(T[k]);out.push((k=='o'?'original: ':'repaired: ')+n+' found')}
+document.getElementById('res').textContent=out.join(' · ')}
+function speak(k){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(T[k]);u.lang='te-IN';const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('te'));if(v)u.voice=v;else document.getElementById('res').textContent='No Telugu voice in this browser; try Chrome on Android or Windows.';speechSynthesis.speak(u)}
+find();</script></body></html>
