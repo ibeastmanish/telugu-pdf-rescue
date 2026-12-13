@@ -8,6 +8,19 @@
 
 Built solo for the Blindspot Hackathon, Dec 12 to 13, 2026. Key phrase: **After the headlines.**
 
+
+![The live website](docs/img/site.png)
+
+| The real AIR bulletin (what you see) | What a screen reader gets |
+|---|---|
+| ![Top of a real AIR Hyderabad Telugu bulletin, 6 July 2026](docs/bulletin.png) | ఆకహవరహణి ఴైదమహఫాద్ కేందరేం |
+
+| 18 of 18 AIR Telugu bulletins broken | Not only Telugu (first automatic check) |
+|---|---|
+| ![Scorecard from the demo video](docs/img/scorecard.png) | ![Kannada, Tamil and Malayalam results from the demo video](docs/img/other_languages.png) |
+
+![Doodle explainer video frame](docs/doodle.jpg)
+
 ## Why this matters
 
 * **About 8 crore people speak Telugu** (Census 2011). Government news and notices reach many of them as PDFs.
