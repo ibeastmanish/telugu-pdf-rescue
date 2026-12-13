@@ -2,6 +2,8 @@
 
 **Find and fix Telugu government PDFs that screen readers read as the wrong words.**
 
+**Demo video (1:32):** https://youtu.be/ihtVDzxAR8U
+
 **Try it in your browser:** https://ibeastmanish.github.io/telugu-pdf-rescue/ (search test and read aloud test, original vs repaired, on a real AIR bulletin)
 
 Built solo for the Blindspot Hackathon, Dec 12 to 13, 2026. Key phrase: **After the headlines.**
